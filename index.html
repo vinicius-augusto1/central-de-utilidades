@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Central de Utilidades</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <h1>Central de Utilidades</h1>
+            <p>Ferramentas simples e práticas para resolver situações do dia a dia.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="apresentacao">
+            <h2>Sobre o Projeto</h2>
+            <p>
+                A Central de Utilidades reúne quatro ferramentas desenvolvidas em JavaScript para auxiliar em cálculos
+                financeiros e organização de despesas cotidianas. Nesta primeira etapa, as interações são realizadas por
+                meio de caixas de diálogo do navegador.
+            </p>
+            <button type="button" onclick="iniciarCentral()">Abrir Menu de Ferramentas</button>
+        </section>
+
+        <section class="ferramentas-lista">
+            <h2>Ferramentas Disponíveis</h2>
+            <div class="cards-grid">
+                <article class="card">
+                    <h3>Calculadora de Descontos</h3>
+                    <p>Calcula o valor economizado e o preço final de um produto após a aplicação de um desconto.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Calculadora de Parcelas</h3>
+                    <p>Calcula o valor de cada parcela de uma compra considerando o parcelamento sem juros.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Simulador de Investimentos</h3>
+                    <p>Simula a evolução de um investimento ao longo do tempo com valor inicial, aportes mensais e taxa de rendimento.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Divisor de Despesas</h3>
+                    <p>Soma diferentes despesas e calcula quanto cada pessoa deverá pagar na divisão da conta.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 – Central de Utilidades</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
