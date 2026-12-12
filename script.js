@@ -46,6 +46,34 @@ function simularInvestimento(valorInicial, aporteMensal, taxaMensal, periodoMese
     };
 }
 
+function criarDespesa(descricao, valor) {
+    return {
+        descricao: descricao.trim(),
+        valor: valor
+    };
+}
+
+function calcularTotalDespesas(listaDespesas) {
+    let total = 0;
+
+    for (let i = 0; i < listaDespesas.length; i++) {
+        total = total + listaDespesas[i].valor;
+    }
+
+    return total;
+}
+
+function montarDetalhamentoDespesas(listaDespesas) {
+    let detalhamento = "";
+
+    for (let i = 0; i < listaDespesas.length; i++) {
+        const despesa = listaDespesas[i];
+        detalhamento = detalhamento + "- " + despesa.descricao + ": " + formatarMoeda(despesa.valor) + "\n";
+    }
+
+    return detalhamento;
+}
+
 function calcularValorPorPessoa(totalDespesas, quantidadePessoas) {
     return totalDespesas / quantidadePessoas;
 }
@@ -179,36 +207,56 @@ function executarSimuladorInvestimentos() {
 }
 
 function executarDivisorDespesas() {
-    let totalDespesas = 0;
-    let valorDespesa = 0;
-    let quantidadeDespesas = 0;
+    const despesas = [];
+    let continuar = true;
 
     do {
-        const entradaDespesa = prompt(
+        const entradaDescricao = prompt(
             "Divisor de Despesas\n" +
-            "Informe o valor da despesa (R$) ou digite 0 para encerrar:"
+            "Informe a descrição da despesa:"
         );
 
-        if (entradaDespesa === null) {
-            return;
+        if (entradaDescricao === null) {
+            if (despesas.length === 0) {
+                return;
+            }
+            break;
         }
 
-        valorDespesa = converterNumero(entradaDespesa);
+        const descricao = entradaDescricao.trim();
+        if (descricao === "") {
+            alert("Descrição inválida. Informe uma descrição para a despesa.");
+        } else {
+            const entradaValor = prompt("Informe o valor da despesa \"" + descricao + "\" (R$):");
 
-        if (isNaN(valorDespesa) || valorDespesa < 0) {
-            alert("Valor de despesa inválido. Informe um número positivo ou 0 para finalizar.");
-        } else if (valorDespesa > 0) {
-            totalDespesas = totalDespesas + valorDespesa;
-            quantidadeDespesas = quantidadeDespesas + 1;
+            if (entradaValor === null) {
+                if (despesas.length === 0) {
+                    return;
+                }
+                break;
+            }
+
+            const valor = converterNumero(entradaValor);
+            if (isNaN(valor) || valor <= 0) {
+                alert("Valor inválido. Informe um valor numérico maior que zero.");
+            } else {
+                const novaDespesa = criarDespesa(descricao, valor);
+                despesas.push(novaDespesa);
+            }
         }
-    } while (valorDespesa !== 0);
 
-    if (quantidadeDespesas === 0) {
-        alert("Nenhuma despesa foi informada.");
+        const resposta = prompt("Deseja informar outra despesa? (S para sim / N para não)");
+        if (resposta === null || resposta.trim().toLowerCase() !== "s") {
+            continuar = false;
+        }
+    } while (continuar);
+
+    if (despesas.length === 0) {
+        alert("Nenhuma despesa válida foi cadastrada.");
         return;
     }
 
-    const entradaPessoas = prompt("Informe a quantidade de pessoas para dividir a despesa:");
+    const entradaPessoas = prompt("Informe a quantidade de pessoas que participarão da divisão:");
     if (entradaPessoas === null) {
         return;
     }
@@ -219,13 +267,17 @@ function executarDivisorDespesas() {
         return;
     }
 
+    const totalDespesas = calcularTotalDespesas(despesas);
     const valorPorPessoa = calcularValorPorPessoa(totalDespesas, quantidadePessoas);
+    const detalhamento = montarDetalhamentoDespesas(despesas);
 
     alert(
         "Resultado - Divisor de Despesas\n\n" +
         "Total das despesas: " + formatarMoeda(totalDespesas) + "\n" +
         "Quantidade de pessoas: " + quantidadePessoas + "\n" +
-        "Valor por pessoa: " + formatarMoeda(valorPorPessoa)
+        "Valor por pessoa: " + formatarMoeda(valorPorPessoa) + "\n\n" +
+        "Detalhamento das despesas:\n" +
+        detalhamento
     );
 }
 
